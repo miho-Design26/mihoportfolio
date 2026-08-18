@@ -522,16 +522,29 @@ color: #fff;
     }
     /* ヘッダー */
     header {
-        padding: 0 15px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 10px;
         height: 70px;
     }
-    nav ul li {
-        padding: 0 4px;
+    nav {
+        margin-left: auto;
+    }
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        padding: 0;
+        margin: 0;
     }
     nav a {
-        font-size: 11px;
-        letter-spacing: 0;
+        font-size: 10px;
+        letter-spacing: -0.5px;
+        white-space: nowrap;
     }
+}
     /* 自己紹介 */
     .about-content {
         flex-direction: column;
@@ -600,4 +613,3 @@ color: #fff;
         display: block;
         width: 100%;
     }
-}
