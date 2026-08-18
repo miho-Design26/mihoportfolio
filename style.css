@@ -557,7 +557,8 @@ color: #fff;
         text-align: center;
     }
     .about-text h3 {
-        font-size: 18px;
+        font-size: 16px;
+        white-space: nowrap;
     }
     .about-text p {
         font-size: 13px;
