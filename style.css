@@ -603,3 +603,118 @@ footer {
     font-size: 13px;
 }
 
+/* 小さい画面設定（スマホ・タブレット対応） */
+@media (max-width: 768px) {
+
+    /* 全体のはみ出し防止 */
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* ヘッダー */
+    header {
+        height: auto;
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    /* メインビジュアル & 自己紹介 */
+    #hero {
+        padding: 30px 15px 60px 15px;
+    }
+
+    .hero-title h1 {
+        font-size: 22px;
+    }
+
+    .hero-about {
+        width: 100%;
+        padding: 20px 15px;
+        margin-top: -30px;
+        box-sizing: border-box;
+    }
+
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    /* 制作実績カード（1列に折り返し） */
+    .work-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .work-card {
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .work-card-img,
+    .work-card-desc {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .work-card-desc h3 {
+        white-space: normal;
+    }
+
+    /* 制作の流れ */
+    .flow-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .flow-step {
+        border-right: none;
+        border-bottom: 2px solid #f0f9ff;
+        padding: 0 0 8px 0;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .flow-text-group {
+        padding-left: 0;
+    }
+
+    /* サービス・料金（縦1列） */
+    .services-flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* よくある質問・お問い合わせ */
+    .faq-list {
+        width: 100%;
+    }
+
+    .faq-item {
+        padding: 15px;
+    }
+
+    .contact-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
