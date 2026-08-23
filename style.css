@@ -17,35 +17,43 @@ body {
 /* ヘッダー */
 header {
     width: 100%;
-    height: 80px;
-    background: #fff;
+    height: 90px;
+    background: #f0f9ff;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: 0 40px;
-    position: relative;
     box-sizing: border-box;
+}
+
+#about {
+    background-color: #f5e1e3;
+    padding-bottom: 40px;
 }
 
 .logo {
     position: fixed;
-    top: 15px;
-    left: 15px;
+    top: 10px;
+    left: 10px;
     z-index: 1000;
 }
 
 .logo img {
-    width: 100px;
-    height: 100px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
     object-fit: cover;
     display: block;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3css ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
 }
 
 nav {
-    position: absolute;
-    right: 40px;
-    top: 25px;
+    margin-right: 0;
 }
 
 nav ul {
@@ -88,11 +96,9 @@ nav a {
 /*  メインビジュアル */
 #hero {
     width: 100%;
-    /* こだわりピンク */
-    background: #f5e1e3;
-    padding: 40px 40px 40px 40px;
+    background: #f5e1e3;/* こだわりピンク */
+    padding: 60px 40px 100px 40px;
     display: flex;
-    /* flex-direction: column; */
     align-items: center;
     box-sizing: border-box;
 }
@@ -105,13 +111,13 @@ nav a {
 .hero-title {
     width: 100%;
     text-align: center;
-    margin-bottom: 30px;
 }
 
 .hero-title h1 {
-font-size: 35px;
-font-weight: bold;
-margin-bottom: 10px;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
 }
 
 .hero-title p {
@@ -122,19 +128,21 @@ margin-bottom: 10px;
 /* --- 自己紹介 --- */
 .hero-about {/* 自己紹介ブロック全体 */
     max-width: 800px;
-    width: 100%;
-    background: rgba(255,255,255,0.9);
-    padding: 20px;
+    width: calc(100%-40px);
+    background-color:#fff;
+    padding: 40px;
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    margin: -60px auto 0;
     box-sizing: border-box;
+    /* margin-top: -50px;触らない */
 }
+
 .hero-about h2 { /* 自己紹介文字 */
     text-align: center;
-    font-size: 26px;
+    font-size: 24px;
     color: #333;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
     width: 100%;
 }
 
@@ -142,13 +150,14 @@ margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 50px;
+    gap: 40px;
     width: 100%;
+    margin: 0 auto;
 }
 
 .about-img {
-    width: 180px;
-    height: 180px;
+    width: 160px;
+    height: 160px;
     flex-shrink: 0;
 }
 
@@ -166,75 +175,81 @@ margin-bottom: 10px;
 }
 
 .about-text h3 {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     color: #333;
 }
 
 .about-text p {
     font-size: 15px;
-    color: #333;
+    color: #555;
     line-height: 1.8;
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
 }
 
 /* --- 制作実績 --- */
 #works {
     width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 60px 20px;
+    padding: 80px 0;
     clear: both;
+    background-color: #fff5f6;
 }
 
 #works h2 {
     text-align: center;
+    font-size: 26px;
     margin-bottom: 40px;
 }
 
-.work-grid {
+.work-grid  {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 20px;
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 30px;
-    width: 100%;
 }
 
 .work-card {
     background: #fff;
-    border: 1px solid #eee;
-    border-radius: 12px;
+    border: 1px solid #f0e0e2;
+    border-radius: 16px;
     overflow: hidden;
     width: 100%;
-    height: 420px;
     display: flex;
     flex-direction: row;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
 }
 
 .work-card-img {
-    width: 50%;
-    height: 100%;
-    background: #f5f5f5;
+    width: 40%;
+    background: #fafafa;
     overflow: hidden;
     flex-shrink: 0;
-    padding: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .work-card-img img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-height: 250px;
     object-fit: contain;
+    border-radius: 6px;
     display: block;
 }
 
 .work-card-desc {
-    width: 50%;
-    height: 100%;
-    padding: 25px 20px;
+    width: 60%;
+    padding: 25px 15px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -243,38 +258,47 @@ margin-bottom: 10px;
 }
 
 .work-card-desc h3 {
-    font-size: 18px;
+    font-size: 17px;
     color: #333;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
 }
 
 .tag {
-    font-size: 13px;
-    color: #333;
-    margin-bottom: 8px;
+    display: inline-block;
+    font-size: 12px;
+    color: #666;
+    background-color: #f0f0f0;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    width: fit-content;
     font-weight: bold;
 }
 
 .text {
-    font-size: 14px;
-    color: #333;
+    font-size: 13px;
+    color: #555;
     line-height: 1.6;
+    margin-bottom: 12px;
 }
 
 .meta {
-    font-size: 14px;
-    color: #333;
-    line-height: 1.6;
-    margin-top: 6px;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+    border-top: 1px dashed #eee;
+    padding-top: 10px;
+    margin-top: auto;
 }
 
 /* 制作の流れ */
 #flow {
     width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 60px 20px;
+    background-color: #f0f9ff;
+    padding: 80px 20px;
     clear: both;
 }
 
@@ -282,6 +306,26 @@ margin-bottom: 10px;
     text-align: center;
     font-size: 26px;
     margin-bottom: 40px;
+}
+
+.flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.flow-item {
+    display: flex;
+    align-items: center;
+    padding: 25px 30px;
+    border-radius: 16px;
+    width: 100%;
+    min-height: 110px;
+    box-sizing: border-box;
+    border: 2px solid#fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 .flow-item:nth-child(1),
@@ -293,23 +337,14 @@ margin-bottom: 10px;
     background: #f5e1e3;
 }
 
-.flow-item {
-    display: flex;
-    align-items: center;
-    padding: 25px 30px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    width: 100%;
-    height: 120px;
-}
-
 .flow-step {
     font-size: 18px;
     font-weight: bold;
     color: #333;
     flex-shrink: 0;
     padding-right: 25px;
-    border-right: 1px solid #bbb;
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.05em;
 }
 
 .flow-text-group {
@@ -317,11 +352,11 @@ margin-bottom: 10px;
     padding-left: 25px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .flow-text-group h3 {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
     color: #333;
     margin: 0;
@@ -329,7 +364,7 @@ margin-bottom: 10px;
 
 .flow-text-group p {
     font-size: 14px;
-    color: #333;
+    color: #444;
     line-height: 1.6;
     margin: 0;
 }
@@ -337,9 +372,8 @@ margin-bottom: 10px;
 /* --- サービス・料金 (3つ並び) --- */
 #services {
     width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 60px 20px;
+    padding: 80px 20px;
+    background-color: #fff5f6;
 }
 
 #services h2 {
@@ -351,19 +385,29 @@ margin-bottom: 10px;
 .services-flex {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: 20px;
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .services-item {
 flex: 1;
 /* 明るめの水色 */
 padding: 35px 25px;
-border-radius: 12px;
+border-radius: 16px;
 text-align: center;
 display: flex;
 flex-direction: column;
 align-items: center;
+border: 2px solid #fff;
+box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+transition: transform 0.3s ease, box-shadow 0,3s ease;
+}
+
+.services-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
 
 .services-item:nth-child(1),
@@ -379,33 +423,54 @@ align-items: center;
     font-size: 20px;
     margin-bottom: 12px;
     font-weight: bold;
+    color: #333;
 }
 
 .price {
     font-size: 22px;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    color: #333;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+    padding-bottom: 15px;
+    width: 100%;
 }
 
 .services-detail {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: inline-block;
     text-align: left;
-    width: auto;
+    width: 100%;
 }
 
 .services-detail li {
     font-size: 14px;
     line-height: 1.8;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 18px;
+}
+
+/* リストの頭に「✓」マークを自動でつける */
+.services-detail li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #333;
+    font-weight: bold;
+}
+
+.services-detail li span {
+    font-size: 12px;
+    color: #666;
 }
 
 /* よくある質問 */
 .faq-section {
     width: 100%;
-    padding: 60px 20px;
+    padding: 80px 20px;
+    background-color: #f0f9ff;
 }
 
 .faq-section h2 {
@@ -414,39 +479,53 @@ align-items: center;
     color: #333;
     margin-bottom: 40px;
 }
+
 .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
-    max-width: 600px;
+    max-width: 700px;
     margin: 0 auto;
+}
+
+.faq-item {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
 
 .faq-item dt {
     font-size: 16px;
     font-weight: bold;
     color: #333;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
 }
 
 .faq-item dd {
     font-size: 14px;
     color: #333;
-    line-height: 1.6;
-    padding-left: 20px;
+    line-height: 1.7;
+    padding-left: 0;
+    margin: 0;
 }
 
 /* --- お問い合わせ --- */
 #contact {
     text-align: center;
-    padding: 60px 20px;
+    padding: 80px 20px;
+    background-color: #fff5f6;
+    width: 100%;
 }
 
 #contact h2 {
     font-size: 26px;
     color: #333;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .contact-bth-area {
@@ -455,169 +534,72 @@ align-items: center;
 
 .contact-btn {
     display: inline-block;
-    background-color: #f5e1e3;
+    background-color: #c5ecff;
     color: #333;
-    padding: 16px 50px;
-    border-radius: 30px;
+    padding: 18px 45px;
+    border-radius: 40px;
     text-decoration: none;
     font-weight: bold;
     font-size: 16px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     transition: all 0.3s ease;
+    border: 2px solid#fff;
 }
 
 .contact-btn:hover {
-    background-color: #e0c5c8;
-    transform: translateY(-2px);
+    background-color: #b3e5fc;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* --- 画面の上に戻るボタン --- */
 .to-top {
-position: fixed;
-bottom: 25px;
-right: 25px;
-z-index: 99;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
 }
 
 .to-top a {
-display: flex;
-align-items: center;
-justify-content: center;
-width: 44px;
-height: 44px;
-/* こだわりピンク */
-background: #f5e1e3;
-color: #333;
-text-decoration: none;
-border-radius: 50px;
-font-size: 0;
-box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #f5e1e3;/* こだわりピンク */
+    border: 2px solid #fff;
+    border-radius: 50px;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    padding-bottom: 2px;
+}
+
+.to-top a:hover {
+    transform: translateY(-4px);
+    background-color: #ebd0d3;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 .to-top a::after {
     content: "";
     width: 10px;
     height: 10px;
-    border-top: 2px solid #333;
-    border-left: 2px solid #333;
+    border-top: 3px solid #333;
+    border-left: 3px solid #333;
     transform: rotate(45deg);
     margin-top: 4px;
 }
 
 /* --- フッター --- */
 footer {
-text-align: center;
-padding: 20px;
-background: #333;
-color: #fff;
+    text-align: center;
+    padding: 25px 20px;
+    background: #333;
+    color: #fff;
+    font-size: 13px;
 }
 
-/* 小さい画面設定 */
-@media (max-width: 1024px) {
-    /* 全体 */
-    html, body {
-        overflow-x: hidden;
-        width: 100%;
-    }
-    /* ヘッダー */
-    header {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 10px;
-        height: 90px;
-        background: #fff;
-    }
-    nav {
-        margin-left: auto;
-       display: flex;
-       align-items: center;
-    }
-    nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 6px 10px;
-        padding: 0;
-        margin: 0;
-    }
-    nav a {
-        font-size:11px;
-        letter-spacing: 0px;
-        white-space: nowrap;
-    }
-    nav ul li {
-        padding: 0 5px;
-    }
-}
-    /* 自己紹介 */
-    .about-content {
-        flex-direction: column;
-        gap: 20px;
-    }
-    .about-text {
-        text-align: center;
-    }
-    .about-text h3 {
-        font-size: 16px;
-        white-space: nowrap;
-    }
-    .about-text p {
-        font-size: 13px;
-        line-height: 1.5;
-    }
-    /* 制作実績 */
-    .work-grid {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
-    }
-    .work-card {
-        width: 90%;
-        max-width: 450px;
-        min-width: 0;
-    }
-    .flow-flex {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-    }
-    .flow-item {
-        padding: 25px 15px;
-        height: auto;
-        min-height: min-content;
-    }
-    .flow-step {
-        padding-right: 15px;
-    }
-    .flow-text-group {
-        padding: 15px;
-    }
-    .flow-text {
-        text-align: center;
-        margin: 0;
-        width: 100%;
-    }
-    /* サービス・料金 */
-    .services-flex {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-    }
-    .services-item {
-        width: 90%;
-        max-width: 450px;
-        min-width: 0;
-    }
-    /* フッター */
-    footer p {
-        font-size: 11px;
-        text-align: center;
-        display: block;
-        width: 100%;
-    }
