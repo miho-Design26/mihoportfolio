@@ -643,7 +643,9 @@ footer {
     }
 
     .hero-about {
-        width: 100%;
+        width: calc(100%-30px);
+        margin-left: auto;
+        margin-right: auto;
         padding: 20px 15px;
         margin-top: -30px;
         box-sizing: border-box;
@@ -654,6 +656,12 @@ footer {
         align-items: center;
         text-align: center;
         gap: 15px;
+    }
+
+    .about-text p {
+        text-align: left;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
     }
 
     /* 制作実績カード（1列に折り返し） */
