@@ -128,7 +128,7 @@ nav a {
 /* --- 自己紹介 --- */
 .hero-about {/* 自己紹介ブロック全体 */
     max-width: 800px;
-    width: calc(100%-40px);
+    width: calc(100% - 40px);
     background-color:#fff;
     padding: 40px;
     border-radius: 16px;
@@ -584,16 +584,6 @@ transition: transform 0.3s ease, box-shadow 0,3s ease;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
-.to-top a::after {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-top: 3px solid #333;
-    border-left: 3px solid #333;
-    transform: rotate(45deg);
-    margin-top: 4px;
-}
-
 /* --- フッター --- */
 footer {
     text-align: center;
@@ -643,7 +633,7 @@ footer {
     }
 
     .hero-about {
-        width: calc(100%-30px);
+        width: calc(100% - 30px);
         margin-left: auto;
         margin-right: auto;
         padding: 20px 15px;
@@ -660,8 +650,8 @@ footer {
 
     .about-text p {
         text-align: left;
-        word-break: keep-all;
-        overflow-wrap: anywhere;
+        word-break: normal;
+        overflow-wrap: break-word;
     }
 
     /* 制作実績カード（1列に折り返し） */
